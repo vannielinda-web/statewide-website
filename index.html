@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>Statewide Equipment | Used Power Equipment for Sale | Bloomingdale, NJ</title>
+<meta name="description" content="Quality used chainsaws, concrete saws, landscaping, construction and snow equipment. Inspected and serviced in our shop. Bloomingdale, NJ.">
+<link rel="canonical" href="https://www.statewequip.com/">
+<meta property="og:url" content="https://www.statewequip.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Statewide Equipment">
+<meta property="og:description" content="Quality used power equipment, inspected and serviced in our shop. Bloomingdale, NJ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8161d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23fff'%3ES%3C/text%3E%3Crect x='12' y='50' width='40' height='5' fill='%231b6b3a'/%3E%3C/svg%3E">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<style>
+:root{
+  --navy:#14532d; --navy2:#1b6b3a; --steel:#334155; --accent:#c8161d; --accent2:#a51218; --cream:#faf9f5;
+  --bg:#f7f6f2; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e3e7ed; --soft:#eef1f5;
+  --r:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+svg{flex-shrink:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.in{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* Top strip */
+.strip{background:var(--navy);color:#cbd5e1;font-size:12.5px;padding-top:env(safe-area-inset-top,0px)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;height:34px;gap:12px}
+.strip a{text-decoration:none;color:#fff;font-weight:600}
+.strip .hide-s{display:none}
+@media(min-width:700px){.strip .hide-s{display:inline}}
+
+/* Header */
+.hdr{background:#fff;border-bottom:1px solid var(--line)}
+.hdr .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .sq{width:46px;height:40px;background:var(--accent);border-radius:8px;display:grid;place-items:center;color:#fff}
+.logo .t{line-height:1}
+.logo .t1{font-size:18px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+.logo .t2{font-size:11px;font-weight:700;letter-spacing:3.4px;text-transform:uppercase;color:var(--navy2);margin-top:5px}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a.l{display:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--steel)}
+.nav a.l:hover{color:var(--navy)}
+@media(min-width:760px){.nav a.l{display:inline}}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:var(--r);white-space:nowrap}
+.cta:hover{background:var(--navy2)}
+.cta .num{display:none}
+@media(min-width:520px){.cta .num{display:inline}.cta .word{display:none}}
+
+/* Hero */
+.hero{background:#fff;color:var(--ink);border-top:4px solid var(--accent);position:relative;overflow:hidden}
+.hero .saw{position:absolute;right:-30px;top:50%;transform:translateY(-50%);width:440px;color:var(--navy2);opacity:.07;display:none}
+@media(min-width:900px){.hero .saw{display:block}}
+.hero .in{padding-top:44px;padding-bottom:44px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.6px;margin-top:12px;max-width:680px;color:var(--navy)}
+.hero p{margin-top:14px;font-size:16px;line-height:1.6;color:#475569;max-width:580px}
+.hero .in{position:relative;z-index:1}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:var(--r)}
+.b1{background:var(--accent);color:#fff}
+.b1:hover{background:var(--accent2)}
+.b2{border:1.5px solid var(--navy2);color:var(--navy)}
+.b2:hover{background:#ecf5ef}
+.trust{background:var(--navy);color:#fff}
+.trust .in{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-top:18px;padding-bottom:18px}
+@media(min-width:800px){.trust .in{grid-template-columns:repeat(4,1fr)}}
+.tr{display:flex;gap:11px;align-items:flex-start}
+.tr .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.tr b{display:block;font-size:13.5px;font-weight:700;color:#fff}
+.tr span{display:block;font-size:12.5px;color:#bbd7c4;margin-top:2px;line-height:1.35}
+
+/* Inventory */
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:36px}
+.sec-h h2{font-size:24px;font-weight:800;letter-spacing:-.3px;color:var(--navy)}
+.count{font-size:13.5px;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:14px}
+.bar-row{display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.bar-row{flex-direction:row-reverse;align-items:center;justify-content:space-between}}
+.sw{position:relative;min-width:260px}
+.sw svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search{width:100%;padding:10px 12px 10px 38px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:15px;outline:none}
+.search:focus{border-color:var(--steel)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;border:none;background:none;padding:11px 14px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+.tab span{font-weight:500;color:#94a3b8;margin-left:5px;font-size:12.5px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--navy);border-bottom-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px 0 8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.m{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.m:hover{border-color:#cbd5e1;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.pic{aspect-ratio:4/3;background:var(--soft);position:relative;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.m:hover .pic img{transform:scale(1.03)}
+.pic .none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#94a3b8;font-size:12px;font-weight:600;letter-spacing:.3px}
+.pic .n{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;background:rgba(15,23,42,.72);color:#fff;font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:4px}
+.info{padding:12px 13px 14px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.nm{font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink);margin-top:4px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--soft);margin-top:12px}
+.pr{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.pr.ask{font-size:14px;font-weight:700;color:var(--steel)}
+.more{font-size:12.5px;font-weight:600;color:var(--accent2);white-space:nowrap}
+@media(max-width:400px){.more{display:none}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:56px 20px;font-size:15px;line-height:1.6;background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.empty a{color:var(--navy);font-weight:700}
+.skel{background:linear-gradient(90deg,#e8ebef 0%,#f3f5f8 50%,#e8ebef 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:var(--r);aspect-ratio:3/4}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* Contact band */
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.band .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
+.band h3{font-size:20px;font-weight:800;color:var(--navy)}
+.band p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.band .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+
+/* Footer */
+.foot{background:var(--navy);color:#bbd7c4;padding:40px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+.fcols{display:grid;gap:26px}
+@media(min-width:760px){.fcols{grid-template-columns:1.4fr 1fr 1fr}}
+.foot h4{color:#fff;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.foot p{font-size:14px;line-height:1.7}
+.foot a{color:#e2e8f0;text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.foot .logo .t1{color:#fff}
+.foot .logo .t2{color:#bbd7c4 !important}
+
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:12.5px}
+
+/* Detail */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+@media(min-width:760px){.ov{align-items:center;padding:24px}}
+.sheet{background:#fff;width:100%;max-width:960px;max-height:94vh;overflow-y:auto;border-radius:12px 12px 0 0;position:relative}
+@media(min-width:760px){.sheet{border-radius:10px;display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden}}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:none;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.gal{position:relative;background:#0f1d14}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:center}
+@media(min-width:760px){.slides img,.slides .ph{aspect-ratio:auto;height:100%;min-height:420px}}
+.slides .ph{flex:0 0 100%;aspect-ratio:4/3;display:grid;place-items:center;color:#64748b;font-size:13px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#fff}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--navy);display:none;place-items:center}
+@media(hover:hover){.gal.multi .arr{display:grid}}
+.arr.l{left:12px}.arr.r{right:12px}
+.dbody{padding:22px 22px 24px;display:flex;flex-direction:column}
+@media(min-width:760px){.dbody{padding:34px 28px 28px;overflow-y:auto}}
+.dbody h2{font-size:24px;font-weight:800;margin-top:6px;line-height:1.2;color:var(--ink);letter-spacing:-.3px}
+.dbody .pr{font-size:30px;margin-top:10px}
+.dbody .pr.ask{font-size:18px}
+.specs{margin-top:18px;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--muted)}
+.specs dd{font-weight:600;text-align:right}
+.pay{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;background:#ecf5ef;border-left:3px solid var(--navy2);border-radius:var(--r)}
+.pay svg{color:var(--navy2);margin-top:1px}
+.pay b{display:block;font-size:13.5px;color:var(--navy)}
+.pay span{display:block;font-size:13.5px;color:var(--steel);margin-top:2px;line-height:1.45}
+.note{font-size:13.5px;color:var(--muted);margin-top:16px;line-height:1.55}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none;border:none}
+.btn.p{background:var(--navy);color:#fff}
+.btn.p:hover{background:var(--navy2)}
+.btn.s{background:var(--accent);color:#fff}
+.btn.s:hover{background:var(--accent2)}
+.btn.g{grid-column:1/-1;background:#fff;border:1px solid var(--line);color:var(--steel);font-size:14px}
+.btn.g:hover{background:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.pic img,.toast{transition:none}.skel{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-saw" viewBox="0 0 64 32"><path fill="currentColor" d="M3 20.5c0-2 1.3-3.3 3.2-4.2l9.3-4.2c.9-3.4 2.9-6.6 5.6-8.6 1.3-1 3-.7 3.8.6l2.2 3.4h3.4c1.3 0 2.3 1 2.3 2.3v1.7h21.7a5 5 0 0 1 0 10H34.1c-.5 1.6-2 2.7-3.7 2.7H8c-2.8 0-5-1.6-5-3.7zm6.3-.6c-.6.3-.6 1 0 1.3l.6.2h7.3c.7 0 1.2-.5 1.2-1.2v-2.6c0-.6-.6-1-1.1-.8zm14.2-.5c0 .6.5 1.1 1.1 1.1h3.8c.6 0 1.1-.5 1.1-1.1v-4c0-.6-.5-1.1-1.1-1.1h-3.8c-.6 0-1.1.5-1.1 1.1zM54 17.5a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 0 0-3.2 0z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2" d="M37 11.2h18.5a6.3 6.3 0 0 1 0 12.6H36"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<div class="strip">
+  <div class="in">
+    <span>124 Star Lake Rd, Bloomingdale, NJ<span class="hide-s"> · Sales, service and repair</span></span>
+    <a href="tel:+12017427828">(201) 742-7828</a>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="in">
+    <a class="logo" href="#" id="home" aria-label="Statewide Equipment home">
+      <div class="sq"><svg width="34" height="18"><use href="#i-saw"/></svg></div>
+      <div class="t"><div class="t1">Statewide</div><div class="t2">Equipment</div></div>
+    </a>
+    <nav class="nav">
+      <a class="l" href="#inventory">Inventory</a>
+      <a class="l" href="#contact">Contact</a>
+      <a class="cta" href="tel:+12017427828"><svg width="16" height="16"><use href="#i-phone"/></svg><span class="num">(201) 742-7828</span><span class="word">Call</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <svg class="saw" viewBox="0 0 64 32" aria-hidden="true"><use href="#i-saw"/></svg>
+    <div class="eyebrow">Sales &middot; Service &middot; Repair</div>
+    <h1>Quality used equipment, serviced and ready to work.</h1>
+    <p>Chainsaws, concrete saws, landscaping, construction and snow equipment. Every machine is serviced in our shop before it goes up for sale. 2 and 4 cycle, all major brands.</p>
+    <div class="btns">
+      <a class="b1" href="#inventory">View inventory</a>
+      <a class="b2" href="tel:+12017427828"><svg width="16" height="16"><use href="#i-phone"/></svg>Call the shop</a>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="in">
+    <div class="tr"><div class="ic"><svg width="17" height="17"><use href="#i-wrench"/></svg></div><div><b>Shop serviced</b><span>Inspected and repaired in-house</span></div></div>
+    <div class="tr"><div class="ic"><svg width="17" height="17"><use href="#i-check"/></svg></div><div><b>All brands welcome</b><span>2 and 4 cycle</span></div></div>
+    <div class="tr"><div class="ic"><svg width="17" height="17"><use href="#i-tag"/></svg></div><div><b>Quick turnaround</b><span>Repairs done fast</span></div></div>
+    <div class="tr"><div class="ic"><svg width="17" height="17"><use href="#i-pin"/></svg></div><div><b>Local pickup</b><span>Bloomingdale, NJ</span></div></div>
+  </div>
+</section>
+
+<main class="in" id="inventory">
+  <div class="sec-h"><h2>Current inventory</h2><div class="count" id="count"></div></div>
+  <div class="bar">
+    <div class="bar-row">
+      <div class="sw">
+        <svg width="17" height="17"><use href="#i-search"/></svg>
+        <input class="search" id="q" type="search" placeholder="Search by brand or model" aria-label="Search inventory">
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+</main>
+
+<section class="band" id="contact">
+  <div class="in">
+    <div><h3>Looking for something specific?</h3><p>Not everything is listed yet. Call or text and we'll let you know what's in the shop.</p></div>
+    <div class="btns">
+      <a class="b1" href="tel:+12017427828"><svg width="16" height="16"><use href="#i-phone"/></svg>(201) 742-7828</a>
+      <a class="b2" href="sms:+12017427828"><svg width="16" height="16"><use href="#i-msg"/></svg>Send a text</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="in">
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#" style="margin-bottom:14px;display:inline-flex"><div class="sq"><svg width="34" height="18"><use href="#i-saw"/></svg></div><div class="t"><div class="t1">Statewide</div><div class="t2" style="color:#94a3b8">Equipment</div></div></a>
+        <p>Sales, service and repair of chainsaws, concrete saws, landscaping, construction and snow equipment.</p>
+      </div>
+      <div><h4>Location</h4><p>124 Star Lake Rd<br>Bloomingdale, NJ 07403<br><a href="https://maps.google.com/?q=124+Star+Lake+Rd+Bloomingdale+NJ+07403" target="_blank" rel="noopener">Get directions</a></p></div>
+      <div><h4>Contact</h4><p><a href="tel:+12017427828">(201) 742-7828</a><br>Call or text</p><h4 style="margin-top:18px">We accept</h4><p>Cash, Zelle or business checks<br>Checks payable to "Statewide"</p></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Statewide Equipment. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="sheet">
+    <button class="x" id="close" aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+    <div class="gal" id="gal">
+      <div class="slides" id="slides"></div>
+      <button class="arr l" id="prev" aria-label="Previous photo"><svg width="20" height="20"><use href="#i-l"/></svg></button>
+      <button class="arr r" id="next" aria-label="Next photo"><svg width="20" height="20"><use href="#i-r"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="dbody">
+      <div class="cat" id="dCat"></div>
+      <h2 id="dName"></h2>
+      <div class="pr" id="dPrice"></div>
+      <dl class="specs" id="dSpecs"></dl>
+      <div class="pay"><svg width="20" height="20"><use href="#i-cash"/></svg><div><b>How to pay</b><span>Cash, Zelle or business check at pickup. Please make checks payable to "Statewide".</span></div></div>
+      <p class="note">Available for pickup at our shop in Bloomingdale, NJ. Call or text with any questions or to schedule a time to see it.</p>
+      <div class="acts">
+        <a class="btn p" href="tel:+12017427828"><svg width="17" height="17"><use href="#i-phone"/></svg>Call</a>
+        <a class="btn s" id="dText" href="#"><svg width="17" height="17"><use href="#i-msg"/></svg>Text</a>
+        <button class="btn g" id="dShare"><svg width="16" height="16"><use href="#i-share"/></svg>Share this listing</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Statewide Equipment public page =====
+// Read-only. Shows the unsold machines from Bobshop (money_items) live.
+// Add, sell or delete a machine in Bobshop and this page updates by itself.
+// This page never writes to the database, and never shows costs, profit, origin or notes.
+var PHONE = '2017427828';
+var $ = function(id){ return document.getElementById(id); };
+$('yr').textContent = new Date().getFullYear();
+
+function loadFail(){
+  $('grid').innerHTML = '<div class="empty">Inventory can’t be loaded right now. Please refresh the page, or call <a href="tel:+12017427828">(201) 742-7828</a>.</div>';
+}
+if(typeof firebase==='undefined'){ loadFail(); throw new Error('Firebase did not load'); }
+firebase.initializeApp({
+  apiKey: "AIzaSyA9S6Fs7TeAvJnMXGCjY6y8MZC9fCKXXpw",
+  authDomain: "andys-inventory.firebaseapp.com",
+  projectId: "andys-inventory",
+  storageBucket: "andys-inventory.firebasestorage.app",
+  messagingSenderId: "944013049347",
+  appId: "1:944013049347:web:0605171960c47dcc1b1836"
+});
+var db = firebase.firestore();
+var ITEMS = db.collection('money_items'), CATS = db.collection('money_categories'), PHOTOS = db.collection('money_photos');
+
+var items = [], cats = [], tab = 'all', loaded = false, photoCache = {}, cur = null;
+
+function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function isSold(i){ return i.sale !== null && i.sale !== undefined && i.sale !== ''; }
+function hasAsk(i){ return i.ask!=null && i.ask!==''; }
+function money(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function nameOf(i){ return ((i.brand||'')+' '+(i.model||'')).trim() || 'Equipment'; }
+function catName(id){ var c = cats.find(function(x){return x.id===id;}); return c ? c.name : ''; }
+function priceHtml(i, id){ var a = id ? ' id="'+id+'"' : ''; return hasAsk(i) ? '<div class="pr"'+a+'>'+money(num(i.ask))+'</div>' : '<div class="pr ask"'+a+'>Call for price</div>'; }
+function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('show');},1800); }
+function forSale(){ return items.filter(function(i){ return !isSold(i) && i.web !== false; }); }
+function icon(n,s){ return '<svg width="'+s+'" height="'+s+'"><use href="#i-'+n+'"/></svg>'; }
+
+var NOPIC = '<div class="none">'+icon('cam',26)+'Photo coming soon</div>';
+
+// ----- Live data -----
+CATS.orderBy('order').onSnapshot(function(s){
+  cats = s.docs.map(function(d){ var x=d.data(); return {id:d.id, name:x.name, order:x.order}; });
+  render();
+}, onErr);
+ITEMS.onSnapshot(function(s){
+  items = s.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; });
+  loaded = true; render(); openFromHash();
+  if(cur && !forSale().some(function(i){return i.id===cur;})) closeDetail();
+}, onErr);
+function onErr(e){ console.error(e); loadFail(); }
+
+// ----- Render -----
+function render(){
+  if(!loaded) return;
+  var stock = forSale();
+  var counts = {}; stock.forEach(function(i){ counts[i.cat] = (counts[i.cat]||0)+1; });
+  if(tab!=='all' && !counts[tab]) tab = 'all';
+  var h = '<button class="tab'+(tab==='all'?' on':'')+'" data-t="all" role="tab" aria-selected="'+(tab==='all')+'">All<span>'+stock.length+'</span></button>';
+  cats.forEach(function(c){
+    if(!counts[c.id]) return;
+    h += '<button class="tab'+(tab===c.id?' on':'')+'" data-t="'+esc(c.id)+'" role="tab" aria-selected="'+(tab===c.id)+'">'+esc(c.name)+'<span>'+counts[c.id]+'</span></button>';
+  });
+  $('tabs').innerHTML = h;
+
+  var q = $('q').value.trim().toLowerCase();
+  var list = stock.filter(function(i){
+    if(tab!=='all' && i.cat!==tab) return false;
+    if(!q) return true;
+    return (nameOf(i)+' '+catName(i.cat)).toLowerCase().indexOf(q) >= 0;
+  }).sort(function(a,b){ return (b.created||0)-(a.created||0); });
+
+  $('count').textContent = list.length ? 'Showing '+list.length+' item'+(list.length===1?'':'s') : '';
+  if(!list.length){
+    $('grid').innerHTML = '<div class="empty">'+(stock.length
+      ? 'No items match your search. Try a different brand or model, or call us. We may have it in the shop.'
+      : 'New inventory is coming soon. Call <a href="tel:+12017427828">(201) 742-7828</a> to ask what’s available.')+'</div>';
+    return;
+  }
+  $('grid').innerHTML = list.map(function(i){
+    var pic = i.thumb ? '<img src="'+esc(i.thumb)+'" alt="'+esc(nameOf(i))+'" loading="lazy">' : NOPIC;
+    var n = i.photos>1 ? '<span class="n">'+icon('cam',12)+i.photos+'</span>' : '';
+    var c = catName(i.cat);
+    return '<button class="m" data-id="'+esc(i.id)+'"><div class="pic">'+pic+n+'</div><div class="info">'+
+      (c?'<div class="cat">'+esc(c)+'</div>':'')+'<div class="nm">'+esc(nameOf(i))+'</div>'+
+      '<div class="row">'+priceHtml(i)+'<span class="more">View details</span></div></div></button>';
+  }).join('');
+}
+$('tabs').onclick = function(e){ var b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.t; render(); };
+$('q').oninput = render;
+$('grid').onclick = function(e){ var b=e.target.closest('.m'); if(b) openDetail(b.dataset.id); };
+$('home').onclick = function(e){ e.preventDefault(); tab='all'; $('q').value=''; render(); window.scrollTo({top:0}); };
+
+// ----- Detail -----
+function openDetail(id){
+  var i = forSale().find(function(x){return x.id===id;}); if(!i) return;
+  cur = id;
+  var c = catName(i.cat);
+  $('dCat').textContent = c;
+  $('dName').textContent = nameOf(i);
+  $('dPrice').outerHTML = priceHtml(i,'dPrice');
+  var sp = '';
+  if(i.brand) sp += '<div><dt>Brand</dt><dd>'+esc(i.brand)+'</dd></div>';
+  if(i.model) sp += '<div><dt>Model</dt><dd>'+esc(i.model)+'</dd></div>';
+  if(c) sp += '<div><dt>Category</dt><dd>'+esc(c)+'</dd></div>';
+  sp += '<div><dt>Condition</dt><dd>Used, shop serviced</dd></div>';
+  $('dSpecs').innerHTML = sp;
+  var msg = 'Hi, is the '+nameOf(i)+(hasAsk(i)?' ('+money(num(i.ask))+')':'')+' still available?';
+  var ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  $('dText').href = 'sms:+1'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
+  paintSlides(i.thumb ? [i.thumb] : []);
+  if(history.replaceState) history.replaceState(null,'','#m='+id);
+  $('ov').classList.add('show'); document.body.style.overflow='hidden';
+  $('close').focus();
+  if(i.photos){
+    var done = function(arr){ if(cur===id && arr.length) paintSlides(arr); };
+    if(photoCache[id]) done(photoCache[id]);
+    else PHOTOS.where('item','==',id).get().then(function(s){
+      var arr = s.docs.map(function(d){return d.data();}).sort(function(a,b){return (a.created||0)-(b.created||0);}).map(function(p){return p.data||p.thumb;});
+      photoCache[id] = arr; done(arr);
+    }).catch(function(){});
+  }
+}
+function paintSlides(srcs){
+  var name = $('dName').textContent;
+  $('slides').innerHTML = srcs.length
+    ? srcs.map(function(s,k){ return '<img src="'+esc(s)+'" alt="'+esc(name)+', photo '+(k+1)+'">'; }).join('')
+    : '<div class="ph">Photos coming soon</div>';
+  $('slides').scrollLeft = 0;
+  $('gal').classList.toggle('multi', srcs.length>1);
+  $('dots').innerHTML = srcs.length>1 ? srcs.map(function(_,k){return '<i'+(k===0?' class="on"':'')+'></i>';}).join('') : '';
+}
+$('slides').onscroll = function(){
+  var k = Math.round(this.scrollLeft/this.clientWidth);
+  Array.prototype.forEach.call($('dots').children, function(d,j){ d.className = j===k?'on':''; });
+};
+$('prev').onclick = function(){ var s=$('slides'); s.scrollBy({left:-s.clientWidth,behavior:'smooth'}); };
+$('next').onclick = function(){ var s=$('slides'); s.scrollBy({left:s.clientWidth,behavior:'smooth'}); };
+function closeDetail(){
+  cur = null; $('ov').classList.remove('show'); document.body.style.overflow='';
+  if(history.replaceState) history.replaceState(null,'',location.pathname+location.search);
+}
+$('close').onclick = closeDetail;
+$('ov').onclick = function(e){ if(e.target===this) closeDetail(); };
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && cur) closeDetail(); });
+$('dShare').onclick = function(){
+  var url = location.href, title = $('dName').textContent + ' | Statewide Equipment';
+  if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast('Link copied'); }); }
+  else { prompt('Copy this link:', url); }
+};
+var hashDone = false;
+function openFromHash(){
+  if(hashDone) return; hashDone = true;
+  var m = location.hash.match(/^#m=(.+)$/); if(m) openDetail(decodeURIComponent(m[1]));
+}
+</script>
+</body>
+</html>
